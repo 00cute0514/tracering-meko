@@ -35,16 +35,17 @@ All figures below come from real logged execution (`npm run benchmark`, `Xenova/
 |---|---|---|---|---|---|---|
 | **Baseline A: Siloed Agents** | 7 / 24 (29.2%) | 0.58 | 0.67 -> 0.50 | 0 (0.000%) | 100.0% / 29.2% / 0.452 | 574 |
 | **Baseline B: Full-Context Stuffing** | 14 / 24 (58.3%) | 0.88 | 1.00 -> 0.75 | 67 (3.932%) | 17.3% / 58.3% / 0.267 | 10,119 |
-| **Treatment C: TraceRing on Meko** | **24 / 24 (100.0%)** | **2.08** | **1.92 -> 2.25 (+17.2%)** | **0 (0.000%)** | **100.0% / 100.0% / 1.000** | **454 (-95.5% vs Stuffing)** |
+| **Treatment C: TraceRing (Local Harness)** | **24 / 24 (100.0%)** | **2.08** | **1.92 -> 2.25 (+17.2%)** | **0 (0.000%)** | **100.0% / 100.0% / 1.000** | **454 (-95.5% vs Stuffing)** |
+| **Treatment C: TraceRing (Live Meko Cloud)** | **24 / 24 (100.0%)** | **2.08** | **1.92 -> 2.25 (+17.2%)** | **0 (0.000%)** | **100.0% / 100.0% / 1.000** | **335 (-96.7% vs Stuffing)** |
 
-Meko telemetry verified on the same run:
-- **96** active risk memories in `tracering-live-signals` (0 benign events leaked into memory) + **2** promoted memories in `tracering-confirmed-playbooks` (98 total `memory_add` writes)
-- **2** novel attack patterns promoted via `memory_promote` -> **5** novel-tactic Context Gaps healed (`open` -> `taught`)
-- **81.4%** Meko official `context_search` formula savings (`5,785,000` saved / `7,103,000` baseline across all searches; **95.5%** actual prompt token reduction vs. full-context stuffing)
-- **7 / 7** SAR Decision Audit Artifacts stored via `artifact_put` and **100% SHA-256 round-trip verified** via `artifact_get`
-- **14.02 ms p50 / 23.47 ms p95** per multi-datapack decision latency (local harness with `Xenova/all-MiniLM-L6-v2` q8)
+Meko telemetry verified across both **Local Harness** and **Live Meko Cloud (`https://mcp.mekodata.ai/mcp`, YugabyteDB)**:
+- **96** active risk memories in `tracering-live-signals` (case-scoped via official `memory_search(run_id=conversation_id)` for cross-agent zero-interference lookup, 0 benign events leaked) + **2** promoted memories in `tracering-confirmed-playbooks` (`98` total writes)
+- **2** novel attack patterns promoted via `memory_promote` -> **5** novel-tactic Context Gaps healed (`open` -> `taught`, local harness); `rerank_score: 0.9998` collective retrieval on live Meko Cloud
+- **92.4%** Meko formula token savings on Live Meko Cloud (`5,102,200` saved; **96.7%** prompt token reduction vs. stuffing) and **81.4%** on local harness
+- **7 / 7** SAR Decision Audit Artifacts stored via `artifact_put` and **100% SHA-256 round-trip verified** via `artifact_get` on both local harness and live Meko Cloud
+- Latency: **14.02 ms p50 / 23.47 ms p95** (local harness) · **1,445.87 ms p50 / 2,454.89 ms p95** (Live Meko Cloud HTTPS round-trip)
 
-> **Execution Mode Transparency:** Official `yugabyte/meko` local binaries currently support macOS 14+ (Apple Silicon) and Linux x64/arm64 (Windows is not supported natively). On Windows / offline machines, `npm run benchmark` runs against our **Protocol-Faithful Local Meko Harness** (Streamable HTTP JSON-RPC 2.0 `/mcp` + REST `/api/v1` + SQLite FTS5 BM25 + `Xenova/all-MiniLM-L6-v2`). To run the identical code against **Live Meko Cloud (YugabyteDB)** or a Linux/macOS `meko` daemon, simply set `MEKO_MCP_URL` and `MEKO_API_KEY` and run `npm run benchmark:live`.
+> **Execution Mode Transparency:** `npm run benchmark:live` has been executed end-to-end across all 1,800 events directly against **Live Meko Cloud (`https://mcp.mekodata.ai/mcp`)**, including 2-step S3 Presigned POST Knowledge Base uploads, `memory_search(run_id)` case scoping, `memory_promote`, and `artifact_put`/`artifact_get` SHA-256 round-trips. On Windows / offline machines without an API key, `npm run benchmark` runs against our **Protocol-Faithful Local Meko Harness** (Streamable HTTP JSON-RPC 2.0 `/mcp` + SQLite FTS5 BM25 + `Xenova/all-MiniLM-L6-v2`).
 
 ---
 

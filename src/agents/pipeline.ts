@@ -585,6 +585,19 @@ export async function runMekoSharedMemoryPipeline(params: {
     if (channel === 'device_reset') return w.device;
     return w.tx;
   };
+  const accountConvCache = new Map<string, string>();
+  const getAccountCaseConvId = async (accountId: string, agentId: string): Promise<string> => {
+    const cached = accountConvCache.get(accountId);
+    if (cached) return cached;
+    const id = await client.ensureConversation(
+      signalsDp.id,
+      agentId,
+      `tracering-case-${accountId}`,
+      `Account Case ${accountId}`,
+    );
+    accountConvCache.set(accountId, id);
+    return id;
+  };
 
   for (const event of events) {
     const acct = acctMap.get(event.accountId) ?? null;
@@ -599,7 +612,8 @@ export async function runMekoSharedMemoryPipeline(params: {
 
     const t0 = performance.now();
     investigatedCount++;
-    const convId = getConvId(event.wave, event.channel);
+    const convId = await getAccountCaseConvId(event.accountId, agentId);
+    const waveConvId = getConvId(event.wave, event.channel);
     const auditConvId = event.wave === 1 ? convIds.w1.audit : convIds.w2.audit;
 
     // A. Blended SQL Relational Entity Graph Lookup
@@ -608,7 +622,7 @@ export async function runMekoSharedMemoryPipeline(params: {
     const hasSqlRingSubnet = sqlHits.some((h) => h.type === 'shared_subnet_ring');
     const hasSqlTravelApproved = sqlHits.some((h) => h.type === 'travel_approved');
 
-    // B. Real Meko MCP `context_search` across BOTH governed datapacks!
+    // B. Real Meko MCP `context_search` + case-scoped cross-agent `memory_search(run_id=convId)` across BOTH governed datapacks!
     const signalQuery = `${event.accountId} ${event.deviceFp} ${event.ipSubnet} ${event.eventType} ${event.asnType} risk signal`;
     // Keep playbook query generalized by tactic signature (no per-account IDs) so Context Gaps group cleanly per novel tactic!
     const playbookQuery = `${event.eventType} ${event.asnType} ${event.merchantCategory}${hasSqlRingDevice || hasSqlRingSubnet ? ' fraud-ring shared canvas fingerprint mule cluster' : ''}`;
@@ -620,13 +634,14 @@ export async function runMekoSharedMemoryPipeline(params: {
         conversationId: convId,
         agentId,
         query: signalQuery,
-        limit: 5,
+        limit: 8,
         forceSource: 'auto',
+        runId: convId,
       }),
       client.contextSearch({
         datapackId: playbooksDp.id,
         datapackName: playbooksDp.name,
-        conversationId: convId,
+        conversationId: waveConvId,
         agentId,
         query: playbookQuery,
         limit: 4,
@@ -872,10 +887,10 @@ export async function runMekoSharedMemoryPipeline(params: {
       memoryWritten = { id: added.id, datapackName: signalsDp.name, text: memText };
     }
 
-    // F. Record Decision Turn (`conversation_add_message`) with `reasoning` and `plan` for Meko Decision Trace!
+    // F. Record Decision Turn (`conversation_add_message`) on each agent's own wave conversation for Meko Decision Trace!
     await client.addConversationTurn({
       datapackId: signalsDp.id,
-      conversationId: convId,
+      conversationId: waveConvId,
       agentId,
       input: `Event ${event.eventId} (${event.accountId}, ${event.eventType}): ${event.summary}`,
       output: `${action} (risk=${riskScore})`,

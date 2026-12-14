@@ -86,13 +86,13 @@ export async function runFullBenchmark(options: RunBenchmarkOptions): Promise<Be
     mekoRun.metrics.contextGapsDetected = contextGaps.length;
     mekoRun.metrics.contextGapsResolved = contextGaps.filter((g) => g.state === 'taught').length;
 
-    const recentMcpCalls = harness ? harness.getRecentCallLogs(150) : [];
+    const recentMcpCalls = harness ? harness.getRecentCallLogs(150) : client.getRecentCallLogs(150);
     const aggStats = harness
       ? harness.getAggregateCallStats()
-      : { high: 0, mid: 0, low: 0 };
+      : client.getMatchQualityBands();
     const snapshot = harness
       ? harness.getAllMemoriesAndKbSnapshot()
-      : { dpSummaries: [], items: [] };
+      : await client.getLiveDatapackSnapshot();
 
     const handoffEdges = [...mekoRun.handoffCounts.entries()].map(([edge, val]) => {
       const [fromAgent, toAgent] = edge.split('->');
@@ -184,9 +184,15 @@ export async function runFullBenchmark(options: RunBenchmarkOptions): Promise<Be
 
 // CLI entrypoint
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const envFile = path.join(APP_ROOT, '.env');
+  if (fs.existsSync(envFile) && typeof process.loadEnvFile === 'function') {
+    process.loadEnvFile(envFile);
+  }
   const modeArgIdx = process.argv.indexOf('--mode');
   const mode = (modeArgIdx >= 0 ? process.argv[modeArgIdx + 1] : 'local-harness') as MekoMode;
-  runFullBenchmark({ mode })
+  const outArgIdx = process.argv.indexOf('--out');
+  const outputPath = outArgIdx >= 0 ? path.resolve(APP_ROOT, process.argv[outArgIdx + 1]) : undefined;
+  runFullBenchmark({ mode, outputPath })
     .then((r) => {
       console.log('=== TraceRing Benchmark Complete ===');
       console.log(`Mode: ${r.mekoMode} | Embedder: ${r.embedderModel} | Seed: ${r.seed}`);
