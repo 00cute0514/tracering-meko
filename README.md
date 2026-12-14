@@ -1,5 +1,8 @@
 # TraceRing on Meko
 
+- **Demo Video (3:30):** https://youtu.be/UrKQF0hd7KI
+- **GitHub Repository (MIT):** https://github.com/00cute0514/tracering-meko
+
 **Cross-Agent, Cross-Session Account Takeover Defense powered by Meko Shared Memory, Governed Datapacks, Promoted Collective Patterns & 2-Minute Decision Traces.**
 
 Built by **Team NoA** for **HackerEarth ContextCon: Remember Everything** — **Track 03: Agentic Fraud Detection ("Remember the Attacker")** and **Best Use of Shared Memory**.
