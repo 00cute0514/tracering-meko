@@ -1,0 +1,29 @@
+{
+  "name": "tracering-meko",
+  "version": "1.0.0",
+  "description": "TraceRing: Cross-Agent, Cross-Session Account Takeover Defense powered by Meko Shared Memory & Decision Traces",
+  "type": "module",
+  "license": "MIT",
+  "author": "Team NoA",
+  "scripts": {
+    "dev": "tsx src/server/app-server.ts",
+    "start": "node dist/server/app-server.js",
+    "build": "tsc",
+    "test": "vitest run",
+    "benchmark": "tsx src/benchmark/run-benchmark.ts --mode local-harness",
+    "benchmark:live": "tsx src/benchmark/run-benchmark.ts --mode live",
+    "harness": "tsx src/meko/start-harness.ts",
+    "e2e": "tsx scripts/run-e2e.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.5.1",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}

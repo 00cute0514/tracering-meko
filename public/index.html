@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TraceRing on Meko — Cross-Agent Fraud Memory &amp; Decision Trace Workbench</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">TR</div>
+          <div>
+            <div class="brand-title">
+              <h1>TraceRing</h1>
+              <span class="tag tag-cobalt">TRACK 03 · AGENTIC FRAUD DETECTION</span>
+              <span class="tag tag-emerald">BUILT ON MEKO</span>
+            </div>
+            <p class="brand-subtitle">
+              Cross-Agent Account Takeover Defense · Governed Shared Memory, Promoted Patterns &amp; 2-Minute Decision Traces
+            </p>
+          </div>
+        </div>
+        <div class="topbar-meta">
+          <div id="runtime-badge" class="status-pill">Loading Meko telemetry...</div>
+          <button id="btn-rerun" class="btn btn-secondary" type="button">Re-Run 1,800-Event Benchmark</button>
+        </div>
+      </header>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Workbench Views">
+        <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">
+          <span class="tab-idx">01</span> Overview &amp; A/B/C Benchmark
+        </button>
+        <button class="tab-btn" data-tab="memory" role="tab" aria-selected="false">
+          <span class="tab-idx">02</span> Shared Memory &amp; Datapacks
+        </button>
+        <button class="tab-btn" data-tab="traces" role="tab" aria-selected="false">
+          <span class="tab-idx">03</span> 2-Minute Decision Traces
+        </button>
+        <button class="tab-btn" data-tab="simulator" role="tab" aria-selected="false">
+          <span class="tab-idx">04</span> Live A/B Simulation Lab
+        </button>
+        <button class="tab-btn" data-tab="protocol" role="tab" aria-selected="false">
+          <span class="tab-idx">05</span> Meko MCP Protocol &amp; Gaps
+        </button>
+      </nav>
+
+      <main class="main-content">
+        <!-- TAB 01: OVERVIEW & BENCHMARK -->
+        <section id="tab-overview" class="tab-panel active">
+          <div id="honesty-banner" class="notice-bar"></div>
+          <div id="kpi-grid" class="kpi-grid"></div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <span class="eyebrow">QUANTITATIVE A/B/C COMPARISON · SEED 20261214</span>
+                  <h2>Pre-Takeover Interception &amp; F1 Score</h2>
+                </div>
+                <span class="pill-mono">24 Multi-Stage ATOs · 180 Hard Benign Decoys</span>
+              </div>
+              <div id="chart-catch-f1" class="chart-box"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <span class="eyebrow">CROSS-SESSION LEARNING · WAVE 1 → WAVE 2</span>
+                  <h2>Earlier Interception After <code>memory_promote</code></h2>
+                </div>
+                <span class="pill-mono">Mean Steps Early (Before Drain)</span>
+              </div>
+              <div id="chart-wave-learning" class="chart-box"></div>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <span class="eyebrow">RETRIEVAL QUALITY PARADOX · PAIN 1</span>
+                  <h2>Prompt Token Footprint vs. Decision Quality</h2>
+                </div>
+                <span class="pill-mono" id="token-savings-pill"></span>
+              </div>
+              <div id="chart-token-paradox" class="chart-box"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <span class="eyebrow">3-WAY MEASURED SCORECARD</span>
+                  <h2>Full Benchmark Metrics (Real Logged Runs)</h2>
+                </div>
+                <span class="pill-mono" id="embedder-pill"></span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="scorecard-table"></table>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">PER-ATTACK GRANULAR EVIDENCE · ALL 24 PLANTED KILL-CHAINS</span>
+                <h2>Wave 1 Discovery &amp; Wave 2 Collective Memory Inheritance</h2>
+              </div>
+              <div class="filter-row">
+                <button class="chip active" data-wave-filter="all" type="button">All (24)</button>
+                <button class="chip" data-wave-filter="1" type="button">Wave 1 (12)</button>
+                <button class="chip" data-wave-filter="2" type="button">Wave 2 (12)</button>
+                <button class="chip" data-wave-filter="novel" type="button">Novel Tactics Only (10)</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="attack-matrix-table"></table>
+            </div>
+          </article>
+        </section>
+
+        <!-- TAB 02: SHARED MEMORY & DATAPACKS -->
+        <section id="tab-memory" class="tab-panel">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">GOVERNED MULTI-AGENT ARCHITECTURE</span>
+                <h2>Separate Meko Datapacks + SQL Relational Entity Graph</h2>
+              </div>
+              <span class="pill-mono">4 Specialized Agents · 2 Governed Datapacks · 1 MCP Endpoint</span>
+            </div>
+            <div id="arch-diagram-box" class="arch-box"></div>
+          </article>
+
+          <div id="datapack-cards" class="grid-2"></div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <span class="eyebrow">MEMORY_PROMOTE · COLLECTIVE INTELLIGENCE</span>
+                  <h2>Promoted Collective Memories (Inherited in Wave 2)</h2>
+                </div>
+                <span class="pill-mono" id="promoted-count-pill"></span>
+              </div>
+              <div id="promoted-list" class="stack-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <span class="eyebrow">CROSS-AGENT PROVENANCE</span>
+                  <h2>Verified Agent-to-Agent Memory Handoffs</h2>
+                </div>
+                <span class="pill-mono">Live MCP Retrieval Counts</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="handoff-table"></table>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">ZERO BENIGN NOISE POLLUTION</span>
+                <h2>Datapack Memory &amp; Playbook Store Inspector</h2>
+              </div>
+              <div class="filter-row">
+                <button class="chip active" data-mem-filter="all" type="button">All</button>
+                <button class="chip" data-mem-filter="collective" type="button">Promoted Collective</button>
+                <button class="chip" data-mem-filter="learning" type="button">Live Risk Signals</button>
+                <button class="chip" data-mem-filter="kb_playbook" type="button">KB Playbooks</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="memory-store-table"></table>
+            </div>
+          </article>
+        </section>
+
+        <!-- TAB 03: DECISION TRACE WALKTHROUGH -->
+        <section id="tab-traces" class="tab-panel">
+          <div class="trace-layout">
+            <aside class="card trace-sidebar">
+              <div class="card-head">
+                <div>
+                  <span class="eyebrow">EXPLAIN ANY DECISION IN &lt;2 MIN</span>
+                  <h2>Audited Decision Traces</h2>
+                </div>
+              </div>
+              <div id="trace-selector" class="trace-selector"></div>
+            </aside>
+
+            <div class="trace-detail-col">
+              <article id="trace-header-card" class="card"></article>
+              <div id="trace-steps-container" class="trace-steps"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 04: LIVE A/B SIMULATION LAB -->
+        <section id="tab-simulator" class="tab-panel">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">INTERACTIVE LIVE MCP EXECUTION</span>
+                <h2>Side-by-Side Scenario Lab: Siloed Baseline vs. TraceRing on Meko</h2>
+              </div>
+              <span class="pill-mono">Fresh Local Meko MCP Harness per Run</span>
+            </div>
+            <p class="body-muted">
+              Select a multi-stage attack or benign decoy scenario below to execute real Meko MCP tool calls
+              (<code>context_search</code>, <code>memory_add</code>, <code>memory_promote</code>, <code>conversation_add_message</code>)
+              side-by-side against channel-siloed agents.
+            </p>
+            <div class="sim-presets" id="sim-presets">
+              <button class="preset-card active" data-scenario="novel_split_asn_transfer" type="button">
+                <span class="preset-kicker">CROSS-SESSION LEARNING</span>
+                <strong>Wave 1 → Wave 2 Split-ASN Proxy</strong>
+                <span>Learn in Wave 1, promote via <code>memory_promote</code>, catch Wave 2 earlier.</span>
+              </button>
+              <button class="preset-card" data-scenario="fraud_ring_cross_account" type="button">
+                <span class="preset-kicker">SQL + MEKO BLENDING</span>
+                <strong>Cross-Account Fraud Ring</strong>
+                <span>Shared canvas fingerprint + /28 subnet blocks Wave 2 at Step 1 login.</span>
+              </button>
+              <button class="preset-card" data-scenario="credential_stuffing_handoff" type="button">
+                <span class="preset-kicker">CROSS-AGENT HANDOFF</span>
+                <strong>Credential Stuffing → Reset</strong>
+                <span>Login Sentinel warns Device Correlator via <code>tracering-live-signals</code>.</span>
+              </button>
+              <button class="preset-card" data-scenario="benign_corporate_travel" type="button">
+                <span class="preset-kicker">ZERO FALSE POSITIVES</span>
+                <strong>Approved Corporate Travel Decoy</strong>
+                <span>SQL itinerary + Playbook 03 keeps legitimate travel friction-free.</span>
+              </button>
+            </div>
+            <div class="sim-action-bar">
+              <button id="btn-run-sim" class="btn btn-primary" type="button">Run Live Side-by-Side Comparison</button>
+              <span id="sim-status" class="mono-muted">Ready to execute live MCP calls.</span>
+            </div>
+          </article>
+
+          <div id="sim-results-area"></div>
+        </section>
+
+        <!-- TAB 05: MEKO PROTOCOL INSPECTOR & CONTEXT GAPS -->
+        <section id="tab-protocol" class="tab-panel">
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <span class="eyebrow">SELF-HEALING CONTEXT LOOP</span>
+                  <h2>Context Gaps Detected &amp; Resolved via <code>memory_promote</code></h2>
+                </div>
+                <span class="pill-mono" id="gaps-summary-pill"></span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="gaps-table"></table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <span class="eyebrow">RETRIEVAL RELEVANCE &amp; LIVE CLOUD SWITCHING</span>
+                  <h2>Match Quality Bands &amp; Meko Cloud Connection</h2>
+                </div>
+              </div>
+              <div id="quality-bands-box"></div>
+              <div class="code-panel">
+                <div class="code-panel-title">Switch to Live Meko Cloud (YugabyteDB) with Zero Code Changes</div>
+                <pre><code># 1. Sign up free at https://cloud.mekodata.ai/signup &amp; create API Key
+# 2. Export live Meko MCP credentials
+export MEKO_MCP_URL="https://mcp.mekodata.ai/mcp"
+export MEKO_API_KEY="meko_live_..."
+# 3. Re-run the identical 1,800-event E2E suite against live Meko Cloud
+npm run benchmark:live</code></pre>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">STREAMABLE HTTP JSON-RPC 2.0 · /mcp</span>
+                <h2>Recent Meko MCP Tool Call Log</h2>
+              </div>
+              <span class="pill-mono" id="calls-count-pill"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="mcp-calls-table"></table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- SAR Artifact Modal -->
+    <div id="artifact-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="artifact-modal-title">
+      <div class="modal-backdrop" id="modal-close-backdrop"></div>
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">CRYPTOGRAPHICALLY VERIFIED · MEKO ARTIFACT_PUT / ARTIFACT_GET</span>
+            <h3 id="artifact-modal-title">SAR Decision Audit Bundle</h3>
+          </div>
+          <button id="btn-close-modal" class="btn btn-secondary" type="button">Close</button>
+        </div>
+        <div id="artifact-meta-bar" class="artifact-meta-bar"></div>
+        <pre id="artifact-json-pre" class="artifact-pre"></pre>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
